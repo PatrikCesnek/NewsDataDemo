@@ -34,7 +34,11 @@ struct NewsView: View {
                     }
                 }
                 .navigationDestination(for: Article.self) { article in
-                    Text(article.content ?? "Article")
+                    ArticleDetailView(
+                        vm: ArticleDetailViewModel(
+                            article: article
+                        )
+                    )
                 }
                 .toolbar {
                     Button("Logout") { container.auth.logout() }
