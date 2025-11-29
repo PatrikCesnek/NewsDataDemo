@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Article: Identifiable, Codable, Sendable, Equatable {
+struct Article: Identifiable, Codable, Sendable, Equatable, Hashable {
     var id: String { link ?? uuid.uuidString }
 
     private var uuid = UUID()

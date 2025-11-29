@@ -8,8 +8,48 @@
 import SwiftUI
 
 struct NewsView: View {
+    @Environment(AppContainer.self)
+    private var container
+
+    @State var vm: NewsViewModel
+
+    init() {
+        _vm = State(
+            initialValue: NewsViewModel(
+                repo: AppContainer.shared.repo,
+                auth: AppContainer.shared.auth
+            )
+        )
+    }
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack {
+            if container.auth.isLoggedIn {
+                List(vm.articles) { article in
+                    NavigationLink(value: article) {
+                        Text(article.content ?? "Article")
+                            .onAppear {
+                                Task { await vm.loadMoreIfNeeded(current: article) }
+                            }
+                    }
+                }
+                .navigationDestination(for: Article.self) { article in
+                    Text(article.content ?? "Article")
+                }
+                .toolbar {
+                    Button("Logout") { container.auth.logout() }
+                }
+                .task { await vm.loadInitial() }
+                .refreshable { await vm.loadInitial() }
+            } else {
+                VStack(spacing: 16) {
+                    Text("You must sign in to see the news.")
+                    NavigationLink("Go to Login") {
+                        Text("Login")
+                    }
+                }
+            }
+        }
     }
 }
 
