@@ -18,19 +18,18 @@ struct NewsAPIRepository: NewsRepository, Sendable {
     private let pageSize = 20
 
     func fetchNews(page: Int) async throws -> (articles: [Article], nextPage: Int?) {
-        var comps = URLComponents(string: baseURL)!
-        comps.queryItems = [
-            .init(name: "language", value: "en"),
-            .init(name: "page", value: String(page)),
-            .init(name: "page_size", value: String(pageSize))
-        ]
-        let url = comps.url!
+        guard let url = URL(string: baseURL) else {
+            print("Wrong url")
+            return([], nil)
+        }
 
-        let headers: [String: String]? = authStore.apiKey.map { ["X-ACCESS-KEY": $0] }
+        let headers: [String: String] = ["X-ACCESS-KEY": authStore.apiKey]
 
         let data = try await client.get(url, headers: headers)
 
-        let response = try JSONDecoder().decode(NewsResponse.self, from: data)
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        let response = try decoder.decode(NewsResponse.self, from: data)
         let articles = response.results ?? []
 
         let hasMore = articles.count >= pageSize

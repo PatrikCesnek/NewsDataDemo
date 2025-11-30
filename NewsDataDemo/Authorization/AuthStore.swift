@@ -10,38 +10,27 @@ import Observation
 
 @Observable
 final class AuthStore {
-    private let apiKeyKey = "apiKey" //TODO: - get actual API key
-    var apiKey: String?
+    var apiKey: String
     var isLoggedIn: Bool = false
 
     init() {
-        apiKey = UserDefaults.standard.string(forKey: apiKeyKey)
-        isLoggedIn = (apiKey != nil)
+        self.apiKey = Secrets.newsDataAPIKey
     }
 
-    func login(email: String, password: String, apiKey: String?) -> Bool {
+    func login(email: String, password: String) -> Bool {
         guard email == "elonga@elonga.com",
               password == "ElongaTheBest" else {
             return false
         }
-        if let key = apiKey, !key.isEmpty {
-            self.apiKey = key
-            UserDefaults.standard.set(key, forKey: apiKeyKey)
-        }
-        isLoggedIn = true
+        self.isLoggedIn = true
         return true
     }
 
     func skip() {
         isLoggedIn = false
-        apiKey = nil
-        UserDefaults.standard.removeObject(forKey: apiKeyKey)
     }
 
     func logout() {
         isLoggedIn = false
-        apiKey = nil
-        UserDefaults.standard.removeObject(forKey: apiKeyKey)
     }
 }
-

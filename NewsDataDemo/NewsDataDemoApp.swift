@@ -11,8 +11,7 @@ import SwiftUI
 struct NewsDataDemoApp: App {
     var body: some Scene {
         WindowGroup {
-            NewsView()
-                .environment(\.container, AppContainer.shared)
+            LoginView()
         }
     }
 }

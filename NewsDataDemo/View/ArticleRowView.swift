@@ -16,7 +16,7 @@ struct ArticleRowView: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            if let imageURL = article.image_url,
+            if let imageURL = article.imageUrl,
                let url = URL(string: imageURL) {
                 AsyncImage(url: url) { image in
                     image.resizable()
@@ -38,7 +38,7 @@ struct ArticleRowView: View {
                     .lineLimit(1)
 
                 HStack(spacing: 8) {
-                    if let source = article.source_id {
+                    if let source = article.sourceId {
                         Text(source)
                             .font(.subheadline)
                             .foregroundColor(.secondary)
@@ -66,14 +66,15 @@ struct ArticleRowView: View {
     ArticleRowView(
         article:
             Article(
+                id: "987f047cc5f9d8b578b0f51283a192e5",
                 title: "Example Article Title",
                 link: "https://example.com",
                 description: "This is a short description of the article that shows up in the list.",
                 content: "Full article content here...",
+                creator: ["John Doe"],
                 pubDate: "2025-11-29",
-                image_url: "https://via.placeholder.com/150",
-                source_id: "ExampleSource",
-                creator: ["John Doe"]
+                imageUrl: "https://via.placeholder.com/150",
+                sourceId: "ExampleSource",
             )
     )
     .padding()

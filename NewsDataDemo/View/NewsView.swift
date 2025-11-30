@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct NewsView: View {
-    @Environment(AppContainer.self)
+    @Environment(\.container)
     private var container
 
     @State var vm: NewsViewModel
@@ -24,35 +24,27 @@ struct NewsView: View {
 
     var body: some View {
         NavigationStack {
-            if container.auth.isLoggedIn {
-                List(vm.articles) { article in
-                    NavigationLink(value: article) {
-                        ArticleRowView(article: article)
-                            .onAppear {
-                                Task { await vm.loadMoreIfNeeded(current: article) }
-                            }
-                    }
-                }
-                .navigationDestination(for: Article.self) { article in
-                    ArticleDetailView(
-                        vm: ArticleDetailViewModel(
-                            article: article
+            List {
+                ForEach(vm.articles, id: \.self) { article in
+                    NavigationLink {
+                        ArticleDetailView(
+                            vm: ArticleDetailViewModel(
+                                article: article
+                            )
                         )
-                    )
-                }
-                .toolbar {
-                    Button("Logout") { container.auth.logout() }
-                }
-                .task { await vm.loadInitial() }
-                .refreshable { await vm.loadInitial() }
-            } else {
-                VStack(spacing: 16) {
-                    Text("You must sign in to see the news.")
-                    NavigationLink("Go to Login") {
-                        Text("Login")
+                    } label: {
+                        ArticleRowView(article: article)
                     }
+
                 }
             }
+            .toolbar {
+                Button("Logout") { container.auth.logout() }
+            }
+            .task { await vm.loadInitial() }
+            .refreshable { await vm.loadInitial() }
+            .navigationBarBackButtonHidden()
+            .navigationTitle("News Feed")
         }
     }
 }

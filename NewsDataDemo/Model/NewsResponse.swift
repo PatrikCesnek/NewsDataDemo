@@ -11,5 +11,5 @@ struct NewsResponse: Codable, Sendable {
     let status: String?
     let totalResults: Int?
     let results: [Article]?
-    let nextPage: Int?
+    let nextPage: String?
 }

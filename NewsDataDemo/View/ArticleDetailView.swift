@@ -64,14 +64,15 @@ struct ActivityView: UIViewControllerRepresentable {
 
 #Preview {
     let article = Article(
+        id: "randomString",
         title: "Sample Article Title",
         link: "https://example.com/article",
         description: "This is a sample article description for preview.",
         content: "Sample content.",
+        creator: ["Author Name"],
         pubDate: "2025-11-29",
-        image_url: nil,
-        source_id: "example",
-        creator: ["Author Name"]
+        imageUrl: nil,
+        sourceId: "example",
     )
     let vm = ArticleDetailViewModel(article: article)
     ArticleDetailView(vm: vm)

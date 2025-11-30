@@ -25,7 +25,10 @@ final class NewsViewModel {
     }
 
     func loadInitial() async {
-        guard auth.isLoggedIn else { return }
+        guard auth.isLoggedIn else {
+            print("Not logged in")
+            return
+        }
         await loadPage(1)
     }
 

@@ -7,13 +7,12 @@
 
 import SwiftUI
 
-import SwiftUI
-
 struct LoginView: View {
     @Environment(\.container)
     private var container
 
     @State private var vm: LoginViewModel
+    @State private var shouldNavigate = false
 
     @MainActor
     init() {
@@ -38,7 +37,6 @@ struct LoginView: View {
                 SecureField("Password", text: $vm.password)
                     .textFieldStyle(.roundedBorder)
 
-
                 if let err = vm.loginError {
                     Text(err)
                         .foregroundColor(.red)
@@ -48,6 +46,7 @@ struct LoginView: View {
                     Button("Login") {
                         if vm.login() {
                             container.auth.isLoggedIn = true
+                            shouldNavigate = true
                         }
                     }
                     .buttonStyle(.borderedProminent)
@@ -61,6 +60,9 @@ struct LoginView: View {
                 Spacer()
             }
             .padding()
+            .navigationDestination(isPresented: $shouldNavigate) {
+                NewsView()
+            }
         }
     }
 }

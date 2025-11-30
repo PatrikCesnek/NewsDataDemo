@@ -28,7 +28,6 @@ final class LoginViewModel {
         let success = authStore.login(
             email: email,
             password: password,
-            apiKey: apiKeyInput.isEmpty ? nil : apiKeyInput
         )
 
         if !success {
@@ -40,6 +39,7 @@ final class LoginViewModel {
 
     func skip() {
         authStore.skip()
+        loginError = "You need to log in to see the articles"
     }
 }
 
