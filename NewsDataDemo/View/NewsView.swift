@@ -27,7 +27,7 @@ struct NewsView: View {
             if container.auth.isLoggedIn {
                 List(vm.articles) { article in
                     NavigationLink(value: article) {
-                        Text(article.content ?? "Article")
+                        ArticleRowView(article: article)
                             .onAppear {
                                 Task { await vm.loadMoreIfNeeded(current: article) }
                             }
