@@ -32,7 +32,14 @@ struct NewsAPIRepository: NewsRepository, Sendable {
         let response = try decoder.decode(NewsResponse.self, from: data)
         let articles = response.results ?? []
 
-        let hasMore = articles.count >= pageSize
-        return (articles, hasMore ? page + 1 : nil)
+        let next: Int? = {
+            if let nextPageString = response.nextPage, let nextPageInt = Int(nextPageString) {
+                return nextPageInt
+            } else {
+                return nil
+            }
+        }()
+
+        return (articles, next)
     }
 }

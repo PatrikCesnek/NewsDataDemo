@@ -54,5 +54,9 @@ final class NewsViewModel {
         guard let next = nextPage else { return }
         await loadPage(next)
     }
-}
 
+    func loadNextPage() async {
+        guard let next = nextPage else { return }
+        await loadPage(next)
+    }
+}

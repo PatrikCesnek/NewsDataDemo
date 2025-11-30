@@ -11,6 +11,9 @@ struct NewsView: View {
     @Environment(\.container)
     private var container
 
+    @Environment(\.dismiss)
+    private var dismiss
+
     @State var vm: NewsViewModel
 
     init() {
@@ -35,11 +38,29 @@ struct NewsView: View {
                     } label: {
                         ArticleRowView(article: article)
                     }
+                }
 
+                if let _ = vm.nextPage {
+                    HStack {
+                        Spacer()
+                        if vm.isLoading {
+                            ProgressView()
+                        } else {
+                            Button("Load More") {
+                                Task {
+                                    await vm.loadNextPage()
+                                }
+                            }
+                        }
+                        Spacer()
+                    }
                 }
             }
             .toolbar {
-                Button("Logout") { container.auth.logout() }
+                Button("Logout") {
+                    container.auth.logout()
+                    dismiss()
+                }
             }
             .task { await vm.loadInitial() }
             .refreshable { await vm.loadInitial() }
