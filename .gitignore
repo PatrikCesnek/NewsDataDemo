@@ -8,6 +8,9 @@ xcuserdata/
 ## Obj-C/Swift specific
 *.hmap
 
+# Secrets (API keys, credentials)
+Secrets.swift
+
 ## App packaging
 *.ipa
 *.dSYM.zip
